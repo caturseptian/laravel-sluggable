@@ -108,6 +108,17 @@ SlugOptions::create()
 
 Daftar lengkap ada di `src/Indonesian/Dictionary.php`.
 
+**Slug kembar.** `dropLegalEntity()` dan `dropStopwords()` membuat nama yang berbeda bisa
+menghasilkan teks slug yang sama. Kolom slug tetap unik karena paket menambah suffix:
+`PT Maju Jaya` → `maju-jaya`, lalu `CV Maju Jaya` → `maju-jaya-1`. Bila badan usaha
+membedakan data Anda, jangan pakai `dropLegalEntity()` di model itu.
+
+**Mengganti aturan pada tabel yang sudah berisi data.** Slug dibuat ulang setiap kali baris
+di-update, termasuk bila yang diubah kolom lain. Sesudah aturan diganti, baris lama mendapat slug
+baru pada update berikutnya, sehingga URL lama tidak berlaku lagi. Paket ini tidak menyimpan slug
+lama dan tidak membuat redirect. Bila URL lama harus tetap, pakai `preventOverwrite()` atau
+`doNotGenerateSlugsOnUpdate()`.
+
 ### Di luar model
 
 ```php
