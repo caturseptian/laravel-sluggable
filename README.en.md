@@ -108,6 +108,17 @@ SlugOptions::create()
 
 The full list lives in `src/Indonesian/Dictionary.php`.
 
+**Duplicate slugs.** `dropLegalEntity()` and `dropStopwords()` can turn different names into the
+same slug text. The slug column stays unique because the package adds a suffix:
+`PT Maju Jaya` → `maju-jaya`, then `CV Maju Jaya` → `maju-jaya-1`. When the legal entity tells your
+records apart, leave `dropLegalEntity()` off for that model.
+
+**Changing the rules on a table that already has data.** The slug is regenerated every time a row
+is updated, including when only another column changes. After you change the rules, an existing row
+gets a new slug on its next update, so its old URL stops working. This package does not keep old
+slugs and does not create redirects. When old URLs must keep working, use `preventOverwrite()` or
+`doNotGenerateSlugsOnUpdate()`.
+
 ### Outside a model
 
 ```php
